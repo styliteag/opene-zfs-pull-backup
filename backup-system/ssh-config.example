@@ -1,0 +1,30 @@
+# SSH config for Open-E JovianDSS backup pull
+# Copy relevant entries to ~/.ssh/config on the backup system
+
+Host openenode1
+    hostname 10.10.0.21
+    port 9922
+    user root
+
+Host openenode2
+    hostname 10.10.0.22
+    port 9922
+    user root
+
+# Cluster IP for pool HDD
+Host openeservice-HDD
+    hostname 10.10.0.24
+    port 9922
+    user root
+
+# Cluster IP for pool NVME
+Host openeservice-NVME
+    hostname 10.10.0.23
+    port 9922
+    user root
+
+# Optional: reuse SSH connections (recommended for zfs-autobackup)
+Host *
+    ControlPath ~/.ssh/control-master-%r@%h:%p
+    ControlMaster auto
+    ControlPersist 3600
